@@ -1,3 +1,7 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Hiển thị thông tin & ảnh khi chia sẻ link (Zalo, Facebook, Messenger, Telegram) -->
 <meta name="description" content="Thắp hương online, dâng lễ vật, xin xăm gieo quẻ và công đức tại Miếu Ông Lông - Bình An Vạn Sự Như Ý." />
 <meta property="og:type" content="website" />
@@ -16,11 +20,6 @@
 <meta name="twitter:title" content="Miếu Ông Lông - White House Hạ Bằng" />
 <meta name="twitter:description" content="Thắp hương online, dâng lễ vật, xin xăm gieo quẻ và công đức tại Miếu Ông Lông." />
 <meta name="twitter:image" content="https://binhdc342.github.io/mieu-ong-long/anh-bia-mieu.jpg" />
-
-<!DOCTYPE html>
-<html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MIẾU ÔNG LÔNG - White House Hạ Bằng</title>
 
   <!-- Google Fonts chuẩn tiếng Việt sắc nét -->
@@ -316,6 +315,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="authBtn" onclick="window.authClick&&window.authClick()" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-wood-800/95 border border-gold-400/35 hover:border-gold-200 text-gold-200 text-xs sm:text-sm max-w-[130px] truncate transition active:scale-95">👤 Đăng nhập</button>
         <!-- Bộ đếm Công Đức -->
         <div class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-wood-800/95 border border-gold-400/35 text-xs sm:text-sm">
           <span class="text-gold-300">✨ Công đức:</span>
@@ -559,7 +559,7 @@
     <!-- 2. KHU VỰC TƯƠNG TÁC 5 CHỨC NĂNG -->
     <section class="w-full rounded-3xl bg-wood-900/95 gold-border p-3.5 sm:p-6">
       <!-- Thanh điều hướng Tab -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 mb-5">
         <button id="tabBtn-offerings" onclick="switchTab('offerings')" class="tab-btn px-3 py-2.5 rounded-xl border border-gold-400/35 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-wood-800/80 text-cream/90">
           <span>🍵</span> Mâm Lễ Vật
         </button>
@@ -572,7 +572,10 @@
         <button id="tabBtn-prayer" onclick="switchTab('prayer')" class="tab-btn px-3 py-2.5 rounded-xl bg-wood-800/80 border border-gold-400/35 text-cream/90 hover:border-gold-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
           <span>📜</span> Viết Sớ Hóa Vàng
         </button>
-        <button id="tabBtn-ledger" onclick="switchTab('ledger')" class="tab-btn col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl bg-wood-800/80 border border-gold-400/35 text-cream/90 hover:border-gold-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+        <button id="tabBtn-leaderboard" onclick="switchTab('leaderboard')" class="tab-btn px-3 py-2.5 rounded-xl bg-wood-800/80 border border-gold-400/35 text-cream/90 hover:border-gold-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+          <span>🏆</span> Bảng Xếp Hạng
+        </button>
+        <button id="tabBtn-ledger" onclick="switchTab('ledger')" class="tab-btn px-3 py-2.5 rounded-xl bg-wood-800/80 border border-gold-400/35 text-cream/90 hover:border-gold-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
           <span>📖</span> Sổ Vàng Công Đức
         </button>
       </div>
@@ -791,6 +794,20 @@
         </div>
       </div>
 
+      <!-- TAB 6: BẢNG XẾP HẠNG -->
+      <div id="tabPanel-leaderboard" class="tab-panel hidden space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="vn-title text-lg sm:text-xl font-bold text-gold-200">🏆 Bảng Xếp Hạng Tín Chủ</h2>
+            <p class="text-xs sm:text-sm text-cream/75">Top 20 tín chủ thành tâm nhất • điểm công đức chỉ mang tính vui</p>
+          </div>
+          <button onclick="lbRefresh()" class="px-3 py-1.5 rounded-lg bg-wood-800 border border-gold-400/35 text-xs text-gold-200">🔄 Làm mới</button>
+        </div>
+        <div id="lbMe" class="p-3 rounded-xl bg-wood-950/90 border border-gold-400/30 text-xs sm:text-sm text-cream/85"></div>
+        <div class="flex flex-wrap gap-1.5"><button id="lbTab-merit" onclick="lbSelect('merit')">🏆 Công đức</button><button id="lbTab-woodenFish" onclick="lbSelect('woodenFish')">🥢 Gõ mõ</button><button id="lbTab-incense" onclick="lbSelect('incense')">🕯️ Thắp hương</button></div>
+        <div id="lbList" class="space-y-2"></div>
+      </div>
+
       <!-- TAB 5: SỔ VÀNG CÔNG ĐỨC MIẾU ÔNG LÔNG -->
       <div id="tabPanel-ledger" class="tab-panel hidden space-y-4">
         <div>
@@ -842,6 +859,19 @@
       MIẾU ÔNG LÔNG • White House Hạ Bằng — Nhấn phím <kbd class="px-1.5 py-0.5 rounded bg-wood-800 border border-gold-400/35 text-gold-200">Space</kbd> để gõ mõ tích công đức nhanh
     </p>
   </main>
+
+  <div id="authModal" class="hidden fixed inset-0 z-[90] bg-black/75 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-wood-900 gold-border p-5 space-y-3">
+      <h3 id="authTitle" class="vn-title text-lg font-bold text-gold-200"></h3>
+      <p class="text-xs text-cream/70">Tên này hiện công khai trên bảng xếp hạng. Nên dùng biệt danh thay vì tên thật.</p>
+      <input id="authName" maxlength="24" placeholder="Tên hiển thị (2-24 ký tự)" class="w-full px-3.5 py-2.5 rounded-xl bg-wood-950 border border-gold-400/40 focus:border-gold-200 focus:outline-none text-sm text-cream">
+      <div class="flex gap-2">
+        <button onclick="authSave()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 via-gold-200 to-gold-500 text-wood-950 font-bold text-sm">Lưu</button>
+        <button onclick="authLogout()" class="px-4 py-2.5 rounded-xl bg-wood-800 border border-cream/20 text-cream/85 text-sm">Đăng xuất</button>
+      </div>
+      <button id="authClose" onclick="document.getElementById('authModal').classList.add('hidden')" class="w-full text-xs text-cream/50 hover:text-cream">Đóng</button>
+    </div>
+  </div>
 
   <!-- TOAST THÔNG BÁO -->
   <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
@@ -1748,4 +1778,111 @@
     });
   </script>
 
+
+  <script type="module">
+    import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {getFirestore,doc,getDoc,setDoc,updateDoc,increment,serverTimestamp,collection,query,orderBy,limit,where,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const app=initializeApp({
+      apiKey:"AIzaSyBBcToylDWlZI1-L65mp2XpJLueKb_GFVs",
+      authDomain:"mieu-ong.firebaseapp.com",
+      projectId:"mieu-ong",
+      storageBucket:"mieu-ong.firebasestorage.app",
+      messagingSenderId:"831097474241",
+      appId:"1:831097474241:web:f9618eddd6f96126999840"
+    });
+    const auth=getAuth(app), db=getFirestore(app), $=id=>document.getElementById(id);
+    const CAP={merit:300,woodenFish:60,incense:30};   // tối đa mỗi lần ghi (khớp quy tắc Firestore)
+    let user=null, me=null, ready=false, nudged=false, flushing=false, lb='merit';
+    let pend={merit:0,woodenFish:0,incense:0};
+    const toast=m=>window.showToast&&window.showToast(m);
+    const loaded=()=>document.readyState==='complete'?0:new Promise(r=>addEventListener('load',r,{once:true}));
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+    // ---- Gom điểm và ghi lên Firestore mỗi 5 giây ----
+    const q=d=>{ if(me) for(const k in d) pend[k]+=d[k]; };
+    async function flush(){
+      if(!me||flushing) return;
+      const p={updatedAt:serverTimestamp()}, sent={};
+      for(const k in CAP){ const v=Math.min(pend[k],CAP[k]); if(v>0){ p[k]=increment(v); sent[k]=v; } }
+      if(!Object.keys(sent).length) return;
+      flushing=true;
+      try{ await updateDoc(doc(db,'users',user.uid),p); for(const k in sent) pend[k]-=sent[k]; }
+      catch(e){ console.warn('sync',e.code); }
+      finally{ flushing=false; }
+    }
+    setInterval(flush,5000);
+    addEventListener('visibilitychange',()=>document.hidden&&flush());
+
+    // ---- Gắn vào các hàm có sẵn của trang ----
+    const wrap=(n,f)=>{ const o=window[n]; window[n]=function(...a){ const r=o.apply(this,a); f(...a); return r; }; };
+    wrap('addMerit',n=>{ q({merit:n}); if(ready&&!me&&!nudged){ nudged=true; toast('💡 Đăng nhập Google (góc trên) để lưu công đức & lên bảng xếp hạng!'); } });
+    wrap('hitWoodenFish',()=>q({woodenFish:1}));
+    wrap('lightIncense',c=>q({incense:c}));
+    wrap('switchTab',t=>{ if(t==='leaderboard') loadLB(); });
+
+    // ---- Đăng nhập ----
+    const ui=()=>{ $('authBtn').textContent=me?'👤 '+me.name:'👤 Đăng nhập'; };
+    function modal(setup){
+      $('authTitle').textContent=setup?'Chọn tên hiển thị':'Tài khoản';
+      $('authName').value=me?me.name:'';
+      $('authClose').classList.toggle('hidden',setup);
+      $('authModal').classList.remove('hidden');
+    }
+    function sync(){
+      state.merit=me.merit; state.woodenFishHits=me.woodenFish; state.incenseSticksTotal=me.incense;
+      $('meritCounter').textContent=state.merit.toLocaleString('vi-VN'); renderLedger(); saveState();
+    }
+    window.authClick=async()=>{
+      if(me) return modal(false);
+      if(user) return modal(true);
+      if(/FBAN|FBAV|Messenger|Zalo|Instagram|Line\/|MicroMessenger/i.test(navigator.userAgent))
+        return toast('⚠️ Google không cho đăng nhập trong trình duyệt của Zalo/Messenger. Bấm ⋯ → "Mở bằng trình duyệt" (Chrome/Safari) rồi thử lại.');
+      try{ await signInWithPopup(auth,new GoogleAuthProvider()); }
+      catch(e){
+        if(['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code)) return;
+        const m={'auth/popup-blocked':'Trình duyệt chặn cửa sổ đăng nhập, hãy cho phép popup.','auth/unauthorized-domain':'Chưa thêm binhdc342.github.io vào Authorized domains của Firebase.','auth/operation-not-allowed':'Chưa bật đăng nhập Google trong Firebase.'}[e.code];
+        toast('⚠️ '+(m||'Đăng nhập lỗi: '+e.code));
+      }
+    };
+    window.authSave=async()=>{
+      const name=$('authName').value.trim().replace(/\s+/g,' ');
+      if(name.length<2||name.length>24) return toast('Tên cần từ 2 đến 24 ký tự.');
+      const ref=doc(db,'users',user.uid);
+      const w=()=>me?updateDoc(ref,{name,updatedAt:serverTimestamp()}):setDoc(ref,{name,merit:0,woodenFish:0,incense:0,updatedAt:serverTimestamp()});
+      try{ try{ await w(); }catch(e){ await wait(2500); await w(); } }
+      catch(e){ return toast('⚠️ Không lưu được ('+e.code+'). Kiểm tra quy tắc Firestore.'); }
+      const isNew=!me; me={...(me||{merit:0,woodenFish:0,incense:0}),name};
+      if(isNew) sync();
+      $('authModal').classList.add('hidden'); ui(); toast('✅ Đã lưu tên hiển thị: '+name);
+    };
+    window.authLogout=async()=>{ await flush(); await signOut(auth); $('authModal').classList.add('hidden'); };
+    onAuthStateChanged(auth,async u=>{
+      await loaded(); user=u; me=null; pend={merit:0,woodenFish:0,incense:0};
+      if(u){
+        try{ const s=await getDoc(doc(db,'users',u.uid)); if(s.exists()){ me=s.data(); sync(); } else modal(true); }
+        catch(e){ toast('⚠️ Không đọc được dữ liệu ('+e.code+'). Kiểm tra quy tắc Firestore.'); }
+      }
+      ready=true; ui();
+    });
+
+    // ---- Bảng xếp hạng ----
+    window.lbSelect=f=>{ lb=f; loadLB(); };
+    window.lbRefresh=()=>loadLB();
+    async function loadLB(){
+      const L=$('lbList'); L.innerHTML='<p class="text-center text-xs text-cream/60 py-6">Đang tải...</p>';
+      ['merit','woodenFish','incense'].forEach(k=>{ $('lbTab-'+k).className='px-3 py-1.5 rounded-lg text-xs font-semibold border transition '+(k===lb?'bg-gold-500/25 border-gold-300 text-gold-200':'bg-wood-800 border-gold-400/35 text-cream/85'); });
+      $('lbMe').innerHTML=me?`Bạn: <b class="text-gold-200">${escapeHtml(me.name)}</b> • ${state.merit.toLocaleString('vi-VN')} công đức`:'<button onclick="authClick()" class="underline text-gold-200">Đăng nhập Google</button> để lưu công đức và có tên trên bảng xếp hạng.';
+      await flush();
+      try{
+        const s=await getDocs(query(collection(db,'users'),where(lb,'>',0),orderBy(lb,'desc'),limit(20)));
+        const medal=['🥇','🥈','🥉'];
+        L.innerHTML=s.empty?'<p class="text-center text-xs text-cream/60 py-6">Chưa có ai trên bảng. Hãy là người đầu tiên!</p>':s.docs.map((d,i)=>{
+          const r=d.data(), mine=user&&d.id===user.uid;
+          return `<div class="flex items-center gap-3 p-2.5 rounded-xl border ${mine?'bg-gold-500/20 border-gold-300':'bg-wood-950/90 border-gold-400/25'}"><span class="w-8 text-center text-lg">${medal[i]||i+1}</span><span class="flex-1 min-w-0 truncate text-sm font-semibold text-gold-200">${escapeHtml(r.name)}${mine?' (bạn)':''}</span><span class="font-bold tabular-nums text-gold-200 text-sm">${(r[lb]||0).toLocaleString('vi-VN')}</span></div>`;
+        }).join('');
+      }catch(e){ L.innerHTML='<p class="text-center text-xs text-red-300 py-6">Không tải được bảng xếp hạng ('+escapeHtml(e.code||'lỗi')+'). Kiểm tra quy tắc Firestore.</p>'; }
+    }
+  </script>
 </body></html>
