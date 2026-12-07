@@ -561,7 +561,7 @@
     <!-- 2. KHU VỰC TƯƠNG TÁC 5 CHỨC NĂNG -->
     <section class="w-full rounded-3xl bg-wood-900/95 gold-border p-3.5 sm:p-6">
       <!-- Thanh điều hướng Tab -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 mb-5">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
         <button id="tabBtn-offerings" onclick="switchTab('offerings')" class="tab-btn px-3 py-2.5 rounded-xl border border-gold-400/35 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-wood-800/80 text-cream/90">
           <span>🍵</span> Mâm Lễ Vật
         </button>
@@ -574,10 +574,7 @@
         <button id="tabBtn-prayer" onclick="switchTab('prayer')" class="tab-btn px-3 py-2.5 rounded-xl bg-wood-800/80 border border-gold-400/35 text-cream/90 hover:border-gold-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
           <span>📜</span> Viết Sớ Hóa Vàng
         </button>
-        <button id="tabBtn-leaderboard" onclick="switchTab('leaderboard')" class="tab-btn px-3 py-2.5 rounded-xl bg-wood-800/80 border border-gold-400/35 text-cream/90 hover:border-gold-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
-          <span>🏆</span> Bảng Xếp Hạng
-        </button>
-        <button id="tabBtn-ledger" onclick="switchTab('ledger')" class="tab-btn px-3 py-2.5 rounded-xl bg-wood-800/80 border border-gold-400/35 text-cream/90 hover:border-gold-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+        <button id="tabBtn-ledger" onclick="switchTab('ledger')" class="tab-btn col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl bg-wood-800/80 border border-gold-400/35 text-cream/90 hover:border-gold-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
           <span>📖</span> Sổ Vàng Công Đức
         </button>
       </div>
@@ -796,20 +793,6 @@
         </div>
       </div>
 
-      <!-- TAB 6: BẢNG XẾP HẠNG -->
-      <div id="tabPanel-leaderboard" class="tab-panel hidden space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <h2 class="vn-title text-lg sm:text-xl font-bold text-gold-200">🏆 Bảng Xếp Hạng Tín Chủ</h2>
-            <p class="text-xs sm:text-sm text-cream/75">Top 20 tín chủ thành tâm nhất • điểm công đức chỉ mang tính vui</p>
-          </div>
-          <button onclick="lbRefresh()" class="px-3 py-1.5 rounded-lg bg-wood-800 border border-gold-400/35 text-xs text-gold-200">🔄 Làm mới</button>
-        </div>
-        <div id="lbMe" class="p-3 rounded-xl bg-wood-950/90 border border-gold-400/30 text-xs sm:text-sm text-cream/85"></div>
-        <div class="flex flex-wrap gap-1.5"><button id="lbTab-merit" onclick="lbSelect('merit')">🏆 Công đức</button><button id="lbTab-woodenFish" onclick="lbSelect('woodenFish')">🥢 Gõ mõ</button><button id="lbTab-incense" onclick="lbSelect('incense')">🕯️ Thắp hương</button></div>
-        <div id="lbList" class="space-y-2"></div>
-      </div>
-
       <!-- TAB 5: SỔ VÀNG CÔNG ĐỨC MIẾU ÔNG LÔNG -->
       <div id="tabPanel-ledger" class="tab-panel hidden space-y-4">
         <div>
@@ -861,6 +844,23 @@
       MIẾU ÔNG LÔNG • White House Hạ Bằng — Nhấn phím <kbd class="px-1.5 py-0.5 rounded bg-wood-800 border border-gold-400/35 text-gold-200">Space</kbd> để gõ mõ tích công đức nhanh
     </p>
   </main>
+
+  <button id="lbToggle" onclick="lbToggle()" style="writing-mode:vertical-rl" class="fixed right-0 top-1/2 -translate-y-1/2 z-40 px-2 py-3 rounded-l-xl bg-gradient-to-b from-vermilion-600 to-vermilion-700 border border-r-0 border-gold-400/70 text-gold-200 text-xs font-bold shadow-xl hover:brightness-110">🏆 Bảng xếp hạng</button>
+  <aside id="lbPanel" class="fixed right-0 top-0 bottom-0 z-[60] w-80 max-w-[88vw] translate-x-full transition-transform duration-300 bg-wood-900 border-l-2 border-gold-400/60 shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between gap-2 px-3 py-2.5 border-b border-gold-400/30">
+      <h2 class="vn-title text-base font-bold text-gold-200">🏆 Bảng Xếp Hạng</h2>
+      <div class="flex items-center gap-1.5">
+        <button onclick="lbRefresh()" title="Làm mới" class="w-8 h-8 rounded-lg bg-wood-800 border border-gold-400/35 text-sm text-gold-200">🔄</button>
+        <button onclick="lbToggle()" title="Đóng" class="w-8 h-8 rounded-lg bg-wood-800 border border-gold-400/35 text-sm text-gold-200 hover:bg-vermilion-700">✕</button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto p-3 space-y-3">
+      <div id="lbMe" class="p-2.5 rounded-xl bg-wood-950/90 border border-gold-400/30 text-xs text-cream/85"></div>
+      <div class="flex flex-wrap gap-1.5"><button id="lbTab-merit" onclick="lbSelect('merit')">🏆 Công đức</button><button id="lbTab-woodenFish" onclick="lbSelect('woodenFish')">🥢 Gõ mõ</button><button id="lbTab-incense" onclick="lbSelect('incense')">🕯️ Thắp hương</button></div>
+      <div id="lbList" class="space-y-2"></div>
+      <p class="text-[11px] text-cream/45 text-center">Top 20 • điểm công đức chỉ mang tính vui</p>
+    </div>
+  </aside>
 
   <div id="loginGate" class="fixed inset-0 z-[85] bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-wood-900 gold-border p-6 text-center space-y-4">
@@ -1835,7 +1835,6 @@
     wrap('addMerit',n=>{ q({merit:n}); if(ready&&!me&&!nudged){ nudged=true; toast('💡 Đăng nhập Google (góc trên) để lưu công đức & lên bảng xếp hạng!'); } });
     wrap('hitWoodenFish',()=>q({woodenFish:1}));
     wrap('lightIncense',c=>q({incense:c}));
-    wrap('switchTab',t=>{ if(t==='leaderboard') loadLB(); });
 
     // ---- Đăng nhập ----
     const ui=()=>{ $('authBtn').textContent=me?'👤 '+me.name:'👤 Đăng nhập'; };
@@ -1883,10 +1882,12 @@
     });
 
     // ---- Bảng xếp hạng ----
-    window.lbSelect=f=>{ lb=f; loadLB(); };
+    window.lbSelect=f=>{ lb=f; $('lbList').innerHTML=''; loadLB(); };
+    window.lbToggle=()=>{ const p=$('lbPanel'), open=p.classList.contains('translate-x-full'); p.classList.toggle('translate-x-full',!open); if(open) loadLB(); };
+    setInterval(()=>{ if(!$('lbPanel').classList.contains('translate-x-full')&&!document.hidden) loadLB(); },30000);
     window.lbRefresh=()=>loadLB();
     async function loadLB(){
-      const L=$('lbList'); L.innerHTML='<p class="text-center text-xs text-cream/60 py-6">Đang tải...</p>';
+      const L=$('lbList'); if(!L.innerHTML) L.innerHTML='<p class="text-center text-xs text-cream/60 py-6">Đang tải...</p>';
       ['merit','woodenFish','incense'].forEach(k=>{ $('lbTab-'+k).className='px-3 py-1.5 rounded-lg text-xs font-semibold border transition '+(k===lb?'bg-gold-500/25 border-gold-300 text-gold-200':'bg-wood-800 border-gold-400/35 text-cream/85'); });
       $('lbMe').innerHTML=me?`Bạn: <b class="text-gold-200">${escapeHtml(me.name)}</b> • ${state.merit.toLocaleString('vi-VN')} công đức`:'<button onclick="authClick()" class="underline text-gold-200">Đăng nhập Google</button> để lưu công đức và có tên trên bảng xếp hạng.';
       await flush();
